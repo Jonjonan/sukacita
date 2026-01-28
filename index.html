@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salsabila & Arif Wedding</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Favicon -->
+    <link rel="icon" href="/assets/images/favicon.ico" sizes="any">
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="salsabila" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+    <script src="https://unpkg.com/ios-pwa-splash@1.0.0/cdn.min.js"></script>
+    <script>iosPWASplash('/assets/images/apple-touch-icon.png', '#FFFFFF');</script>
+    <link rel="manifest" href="/assets/images/site.webmanifest">
+    <meta name="theme-color" content="#FFFFFF">
+    <!-- Google Fonts for modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="scroll-lock">
+
+    <!-- DESKTOP SIDEBAR (Visible only on desktop) -->
+    <aside class="desktop-sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-img-bg"></div>
+            <div class="sidebar-text">
+                <h2 class="script-font">The Wedding of</h2>
+                <h1 id="sidebar-names">Salsabila & Arif</h1>
+                <p>Thursday, 25 December 2025</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- APP SHELL -->
+    <div class="app-shell">
+
+    <!-- PROGRESS INDICATOR (Timeline) -->
+    <div id="progress-indicator" class="progress-indicator">
+        <!-- Injected by JS -->
+    </div>
+
+    <!-- LOADER SECTION -->
+    <div id="loader" class="loader-overlay">
+        <div class="loader-content">
+            <div class="initials" id="loader-initials">AA</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="bg-music" loop>
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <!-- COVER SECTION -->
+    <section id="cover" class="cover-overlay">
+        <div class="floating-container" id="floating-images">
+            <!-- Floating images injected by JS -->
+        </div>
+        <div class="cover-card-container">
+            <div class="cover-content liquid-glass">
+                <h2 id="cover-title">The Wedding of</h2>
+                <h1 id="cover-names">Salsabila & Arif</h1>
+                <div class="guest-box">
+                    <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                    <h3 id="guest-name">Nama Tamu</h3>
+                    <p>Di Tempat</p>
+                </div>
+                <button id="btn-open-invitation" class="btn-modern">Buka Undangan</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT (Initially hidden or blurred/locked) -->
+    <main id="main-content" class="slide-container">
+        
+        <!-- HERO -->
+        <section id="hero" class="slide active">
+            <div class="hero-bg" id="hero-bg"></div>
+            <div class="slide-card hero-card">
+                <h3 id="hero-title"></h3>
+                <h2 id="hero-subtitle" class="script-font"></h2>
+                <p id="hero-date"></p>
+                <div id="countdown" class="countdown-container">
+                    <div class="countdown-item"><span id="days">00</span><span>Hari</span></div>
+                    <div class="countdown-item"><span id="hours">00</span><span>Jam</span></div>
+                    <div class="countdown-item"><span id="minutes">00</span><span>Menit</span></div>
+                    <div class="countdown-item"><span id="seconds">00</span><span>Detik</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GREETING -->
+        <section id="greeting" class="slide next">
+            <div class="slide-card content-card">
+                <div class="text-center">
+                    <p id="greeting-quote" class="quote"></p>
+                    <p id="greeting-source" class="source"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFILES -->
+        <section id="mempelai" class="slide next">
+            <div class="slide-card content-card">
+                <div class="profile-grid">
+                    <div class="profile-card" id="bride-profile">
+                        <div class="profile-img-container">
+                            <img id="bride-img" src="" alt="Bride">
+                        </div>
+                        <h2 id="bride-nickname"></h2>
+                        <h3 id="bride-fullname"></h3>
+                        <p>Putri dari:</p>
+                        <p><span id="bride-father"></span> & <span id="bride-mother"></span></p>
+                        <a id="bride-ig" href="#" target="_blank" class="ig-link">@username</a>
+                    </div>
+                    <div class="ampersand">&</div>
+                    <div class="profile-card" id="groom-profile">
+                        <div class="profile-img-container">
+                            <img id="groom-img" src="" alt="Groom">
+                        </div>
+                        <h2 id="groom-nickname"></h2>
+                        <h3 id="groom-fullname"></h3>
+                        <p>Putra dari:</p>
+                        <p><span id="groom-father"></span> & <span id="groom-mother"></span></p>
+                        <a id="groom-ig" href="#" target="_blank" class="ig-link">@username</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENTS -->
+        <section id="events" class="slide next">
+            <div class="slide-card content-card">
+                <h2 class="section-title">Detail Acara</h2>
+                <div class="events-grid" id="events-container">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- STORY -->
+        <section id="story" class="slide next">
+            <div class="slide-card content-card">
+                <h2 class="section-title">Cerita Cinta</h2>
+                <div class="story-timeline" id="story-container">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section id="gallery" class="slide next">
+            <div class="slide-card content-card">
+                <h2 class="section-title">Galeri</h2>
+                <div class="video-container" id="video-wrapper">
+                    <video id="gallery-video" controls autoplay muted loop>
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="photo-grid" id="gallery-container">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP & GUESTBOOK -->
+        <section id="rsvp" class="slide next">
+            <div class="slide-card content-card">
+                <h2 class="section-title">RSVP & Ucapan</h2>
+                <div class="rsvp-content">
+                    <form id="rsvp-form" class="modern-form">
+                        <input type="text" name="nama" placeholder="Nama Lengkap" required>
+                        <select name="kehadiran" required>
+                            <option value="" disabled selected>Konfirmasi Kehadiran</option>
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                        </select>
+                        <input type="number" name="jumlah_tamu" placeholder="Jumlah Tamu" min="1" max="5">
+                        <textarea name="pesan" placeholder="Berikan ucapan & doa restu" rows="4"></textarea>
+                        <button type="submit" class="btn-modern">Kirim Ucapan</button>
+                    </form>
+                    <div id="guestbook" class="guestbook-container">
+                        <div class="message-list" id="message-list">
+                            <p class="text-center">Memuat ucapan...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP MODAL -->
+        <div id="rsvp-modal" class="modal-overlay">
+            <div class="modal-card">
+                <h3 id="modal-title">Judul</h3>
+                <p id="modal-message">Pesan</p>
+                <button id="modal-close" class="btn-modern">Tutup</button>
+            </div>
+        </div>
+
+        <!-- GIFT -->
+        <section id="gift" class="slide next">
+            <div class="slide-card content-card">
+                <h2 class="section-title">Wedding Gift</h2>
+                <p class="text-center">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun apabila Anda ingin memberikan tanda kasih, Anda dapat memberikannya melalui:</p>
+                <div class="gift-grid" id="gift-container">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- INVITEES -->
+        <section id="invitees" class="slide next">
+            <div class="slide-card content-card">
+                <h2 class="section-title">Turut Mengundang</h2>
+                <ul id="invitees-list" class="invitees-list">
+                    <!-- Injected by JS -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- THANK YOU -->
+        <section id="thank-you" class="slide next">
+            <div class="slide-card content-card text-center">
+                <p class="quote">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kami.</p>
+                <h2 class="script-font">Salsabila & Arif</h2>
+            </div>
+        </section>
+
+        <!-- FOOTER SLIDE -->
+        <section id="footer-slide" class="slide next">
+            <div class="slide-card footer-card text-center">
+                <div class="footer-logo">
+                    <img src="assets/images/salsabila-logo.svg" alt="Salsabila Logo">
+                </div>
+                <h2 class="script-font">Salsabila</h2>
+                <p class="subtitle">Undangan Digital</p>
+                <div class="footer-divider"></div>
+                <p>Terima kasih telah menggunakan jasa kami.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fas fa-globe"></i></a>
+                </div>
+                <p class="copyright">&copy; 2025 Salsabila. All rights reserved.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MUSIC TOGGLE (Floating) -->
+    <button id="music-toggle" class="music-control-btn music-floating">
+        <span class="music-icon"><i class="fas fa-music"></i></span>
+    </button>
+
+    <!-- SLIDE NAVIGATION -->
+    <nav id="slide-nav" class="slide-nav">
+        <button id="btn-prev" class="nav-btn-text"><i class="fas fa-chevron-left"></i> Sebelumnya</button>
+        <div id="nav-logo" class="nav-logo-btn">
+            <img src="assets/images/salsabila-logo.svg" alt="Salsabila">
+        </div>
+        <button id="btn-next" class="nav-btn-text">Selanjutnya <i class="fas fa-chevron-right"></i></button>
+    </nav>
+
+    </div> <!-- END APP SHELL -->
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
