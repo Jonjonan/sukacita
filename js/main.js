@@ -3,6 +3,7 @@ import CONFIG from './config.js';
 let currentIndex = 0;
 let previousIndex = -1;
 let slides = [];
+let profilesTyped = false;
 
 const SECTION_LABELS = {
     'hero': 'Beranda',
@@ -236,6 +237,21 @@ function setupNavigation() {
     });
 }
 
+function typeWriter(element, text, speed = 150) {
+    if (!element) return;
+    let i = 0;
+    element.textContent = '';
+    const interval = setInterval(() => {
+        if (i < text.length) {
+            element.textContent += text.charAt(i);
+            i++;
+        } else {
+            clearInterval(interval);
+            element.classList.add('done');
+        }
+    }, speed);
+}
+
 function updateSlides() {
     const activeSlide = slides[currentIndex]; // Ambil slide yang sedang aktif
     const progressIndicator = document.getElementById('progress-indicator');
@@ -246,6 +262,17 @@ function updateSlides() {
     } else {
         progressIndicator.style.opacity = '1';
         progressIndicator.style.pointerEvents = 'auto';
+    }
+
+    // Trigger profile typing animation once
+    if (activeSlide && activeSlide.id === 'mempelai' && !profilesTyped) {
+        profilesTyped = true;
+        setTimeout(() => {
+            typeWriter(document.getElementById('bride-label'), 'Bride');
+        }, 800);
+        setTimeout(() => {
+            typeWriter(document.getElementById('groom-label'), 'Groom');
+        }, 2000);
     }
 
     slides.forEach((slide, index) => {
